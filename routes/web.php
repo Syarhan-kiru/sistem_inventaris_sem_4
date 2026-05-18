@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\BarangMasukController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BarangController;
@@ -8,9 +9,16 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\UserController;
 
 
+Route::view('/dashboard','template.beranda')->name('dashboard');
+
 Route::get('/', function () {
-    return view('template/beranda');
-})->name('dashboard');
+    return view('login.view');
+})->name('login');
+
+Route::controller(LoginController::class)->group(function(){
+    Route::post('/login/proses','proses');
+    Route::get('/logout','logout');
+});
 
 Route::prefix('barang')->group(function () {
     Route::get('/', [BarangController::class, 'index']);

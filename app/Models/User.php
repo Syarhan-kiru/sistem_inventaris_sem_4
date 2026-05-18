@@ -7,10 +7,9 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
 class User extends Authenticatable
 {
-        protected $table = 'users';
+    protected $table = 'users';
     protected $primaryKey = 'kode_user';
     public $incrementing = false;
     protected $keyType = 'string';
@@ -36,6 +35,9 @@ class User extends Authenticatable
     protected $hidden = [
         'pass_user',
     ];
+    public function getAuthPassword(){
+        return  $this->pass_user;
+    }
 
     /**
      * Get the attributes that should be cast.
